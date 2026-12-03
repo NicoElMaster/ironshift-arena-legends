@@ -1,0 +1,81 @@
+/* =====================================================================
+   IRONSHIFT ARENA: LEGENDS — Adaptacion a pantallas estrechas, bajas y apuntadores gruesos
+   src/styles/responsive.css
+   ===================================================================== */
+
+@media (max-width:820px),(max-height:520px){
+  .hg-title{display:none}
+  #hangar .hg-top{gap:8px;padding:calc(10px + var(--sat)) max(16px,var(--sar)) 10px max(16px,var(--sal))}
+  .tabs{margin-left:auto;gap:4px}
+  .tab{min-width:0;padding:7px 10px 6px}
+  .tab b{font-size:12px;letter-spacing:.14em}
+  .tab small{display:none}
+  .hg-cards{left:max(16px,var(--sal));right:max(16px,var(--sar));top:calc(64px + var(--sat));width:auto;flex-direction:row}
+  .card{flex:1;padding:10px 12px}
+  .card .c-name{font-size:16px}
+  .card .c-role{font-size:11px;letter-spacing:.06em}
+  .card .c-chips{display:none}
+  .hg-panel{left:max(16px,var(--sal));right:max(16px,var(--sar));top:auto;bottom:calc(12px + var(--sab));width:auto;padding:14px 16px 16px}
+  .hg-panel h2{font-size:24px}
+  .hg-desc,.specs,.hg-role{display:none}
+  .stats{margin-top:10px;gap:6px}
+  .stat{font-size:11px;gap:10px}
+  .hg-best{margin-top:8px;font-size:11px}
+  .hg-actions{grid-template-columns:1fr 1.4fr;margin-top:10px}
+  .hg-actions .btn{padding:12px 8px;font-size:12px;letter-spacing:.08em}
+  .hg-hint{display:none}
+  #modeTag{top:calc(132px + var(--sat))}
+  .bar{width:180px;height:17px}
+  .bar span,.bar em{line-height:15px;font-size:11px;letter-spacing:.06em}
+  .portrait{width:54px;height:54px}
+  .hud-name{font-size:13px}
+  .wave b{font-size:24px}
+  .score b{font-size:22px}
+  .hud-bc .keys{display:none}
+  .hud-bc{bottom:calc(10px + var(--sab))}
+  .cd{width:96px}
+  .xp{width:150px}
+  .card .c-role{font-size:11px;letter-spacing:.04em}
+  .up-cards{grid-template-columns:1fr;gap:8px}
+  .ucard{min-height:0;padding:14px 16px;flex-direction:row;align-items:center;gap:12px}
+  .ucard .u-desc{font-size:12px}
+  .ucard .u-key{display:none}
+  .t-ctrl{display:none}
+}
+@media (max-width:820px) and (orientation:portrait){
+  .hud-bc{display:none}
+  .hud-tc{top:calc(150px + var(--sat))}
+  .hud-tc .wave b{font-size:20px}
+  .bossbar{width:84vw}
+  .card .c-role{display:none}
+}
+@media (max-width:820px) and (orientation:portrait){
+  .t-wrap{left:max(16px,var(--sal));right:max(16px,var(--sar));width:auto;bottom:calc(24px + var(--sab))}
+  #title{background:linear-gradient(180deg,rgba(4,6,10,0) 35%,rgba(4,6,10,.88) 75%)}
+}
+@media (pointer:coarse){ .hud-bc .keys,.hud-bc .cds{display:none} }
+@media (max-width:820px),(max-height:520px){ .cd b{letter-spacing:.04em} }
+@media (max-width:480px){
+  .portrait,.hud-era{display:none}
+  .bar{width:150px}
+  .chip{padding:0 8px}
+}
+@media (max-width:820px) and (orientation:portrait){
+  #banner{top:42%}
+  .evt{letter-spacing:.1em}
+  .pws{max-width:92vw}
+}
+@media (max-height:520px){
+  #banner{top:46%}
+  #banner .b2{font-size:clamp(24px,4.4vw,42px)}
+  #banner .b1,#banner .b3{font-size:11px}
+  body.touchui #banner{right:calc(236px + var(--sar))}
+  #hud.dim .hud-tl,#hud.dim .hud-tr{visibility:hidden}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .up-cards{grid-template-columns:repeat(3,1fr);gap:8px}
+  .ucard{flex-direction:column;align-items:flex-start;padding:12px 12px 14px;gap:6px}
+  .ucard .u-ico{display:none}
+  .upbox h3{margin:2px 0 10px}
+}
+#hud.dim .hud-tc,#hud.dim #banner,#hud.dim #touch,#hud.dim .hud-bc,#hud.dim #popups{visibility:hidden}

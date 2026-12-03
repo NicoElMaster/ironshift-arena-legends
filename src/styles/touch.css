@@ -1,0 +1,21 @@
+/* =====================================================================
+   IRONSHIFT ARENA: LEGENDS — Mandos tactiles: joystick y botones de accion
+   src/styles/touch.css
+   ===================================================================== */
+
+#touch{position:absolute;inset:0;display:none;pointer-events:none}
+#touch.on{display:block}
+#joy{position:absolute;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);display:none}
+#joy.on{display:block}
+#joyKnob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.4)}
+.joy-hint{position:absolute;left:calc(26px + var(--sal));bottom:calc(30px + var(--sab));width:120px;height:120px;border-radius:50%;border:2px dashed rgba(255,255,255,.14)}
+.tbtn{position:absolute;pointer-events:auto;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:rgba(10,14,20,.5);color:var(--ink);font-weight:700;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;line-height:1.1;touch-action:none}
+.tbtn.press{background:rgba(255,255,255,.22)}
+#tFire{right:calc(24px + var(--sar));bottom:calc(34px + var(--sab));width:104px;height:104px;font-size:14px;border-color:var(--accent)}
+#tDash{right:calc(158px + var(--sar));bottom:calc(50px + var(--sab));width:72px;height:72px;font-size:12px}
+#tDash.ready{border-color:var(--accent);background:rgba(20,26,36,.7)}
+#tTrans{right:calc(142px + var(--sar));bottom:calc(120px + var(--sab));width:64px;height:64px;font-size:22px}
+#tOD{right:calc(86px + var(--sar));bottom:calc(161px + var(--sab));width:68px;height:68px}
+#tOD.ready{border-color:var(--od);border-width:3px;color:var(--od);background:rgba(60,44,8,.7)}
+#tAlly{right:calc(20px + var(--sar));bottom:calc(169px + var(--sab));width:64px;height:64px}
+#tAlly.ready{border-color:var(--ally);border-width:3px;color:#e6ccff;background:rgba(40,16,60,.72)}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#06080c">
+<title>IRONSHIFT ARENA: LEGENDS</title>
+<meta name="description" content="Supervivencia por oleadas en una arena orbital con mecas que se transforman entre robot y vehiculo. Juego 3D para navegador hecho con Three.js.">
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+
+<!-- Tipografia del juego. Si no carga, la pila de reserva del CSS la sustituye. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap">
+
+<!-- Estilos, en orden de cascada -->
+<link rel="stylesheet" href="./src/styles/tokens.css">
+<link rel="stylesheet" href="./src/styles/buttons.css">
+<link rel="stylesheet" href="./src/styles/loading.css">
+<link rel="stylesheet" href="./src/styles/title.css">
+<link rel="stylesheet" href="./src/styles/hangar.css">
+<link rel="stylesheet" href="./src/styles/hud.css">
+<link rel="stylesheet" href="./src/styles/touch.css">
+<link rel="stylesheet" href="./src/styles/modals.css">
+<link rel="stylesheet" href="./src/styles/responsive.css">
+</head>
+</head>
+<body>
+<canvas id="gl" tabindex="0"></canvas>
+
+<section id="loading" class="screen on">
+  <div class="ld">
+    <div class="ld-logo">IRON<span>SHIFT</span></div>
+    <div class="ld-bar"><i id="ldFill"></i></div>
+    <div id="ldText">Iniciando</div>
+    <div id="ldErr"></div>
+  </div>
+</section>
+
+<section id="title" class="screen">
+  <div class="t-wrap">
+    <div class="t-kicker">Multiverso de acero · 3 eras · 9 leyendas</div>
+    <h1 class="logo"><span class="l1">IRONSHIFT</span><span class="l2">ARENA</span><span class="l3">LEGENDS</span></h1>
+    <p class="t-sub">Supervivencia por oleadas en una arena orbital. Cambia entre robot y vehículo en plena batalla.</p>
+    <button id="btnPlay" class="btn primary big">Elegir meca · Jugar</button>
+    <div class="t-meta">Récord global: <b id="bestGlobal">0</b></div>
+    <div class="t-ctrl">PC: WASD mover · Ratón apuntar · Clic disparar / turbo · Espacio transformar · Shift dash · E Overdrive · Q refuerzo · F auto-disparo · ESC pausa</div>
+  </div>
+</section>
+
+<section id="hangar" class="screen">
+  <header class="hg-top">
+    <button id="btnBack" class="btn ghost small">◂ Inicio</button>
+    <div class="hg-title">HANGAR</div>
+    <nav id="eraTabs" class="tabs"></nav>
+  </header>
+  <aside id="cards" class="hg-cards"></aside>
+  <div id="modeTag">MODO ROBOT</div>
+  <div class="hg-panel">
+    <div class="hg-era" id="hgEra"></div>
+    <h2 id="hgName"></h2>
+    <div class="hg-role" id="hgRole"></div>
+    <p class="hg-desc" id="hgDesc"></p>
+    <dl class="specs"><dt>Arma</dt><dd id="hgWeapon"></dd><dt>Vehículo</dt><dd id="hgVehicle"></dd><dt>Especial</dt><dd id="hgSpecial"></dd></dl>
+    <div class="stats" id="hgStats"></div>
+    <div class="hg-best">Récord de la era: <b id="hgBest">0</b></div>
+    <div class="hg-actions">
+      <button id="btnTransform" class="btn">⇄ Transformar</button>
+      <button id="btnEnter" class="btn primary">Entrar a la arena</button>
+    </div>
+  </div>
+  <div class="hg-hint">Arrastra para girar el modelo</div>
+</section>
+
+<section id="hud" class="screen">
+  <div class="hud-tl">
+    <div class="portrait" id="hudPortrait"></div>
+    <div>
+      <div class="hud-name" id="hudName">—</div>
+      <div class="hud-era" id="hudEra">—</div>
+      <div class="bar hp" id="bHp"><i id="barHp"></i><span>INTEGRIDAD</span><em id="txtHp">0</em></div>
+      <div class="bar sh"><i id="barSh"></i><span>ESCUDO</span><em id="txtSh">0</em></div>
+      <div class="bar od" id="bOd"><i id="barOd"></i><span>OVERDRIVE</span><em id="txtOd">0%</em></div>
+      <!-- impeccable-disable-next-line cramped-padding -- HUD meter: label and value live inside the progress bar, same as the three meters above -->
+      <div class="bar ally" id="bAlly"><i id="barAlly"></i><span>REFUERZO</span><em id="txtAlly">0%</em></div>
+    </div>
+  </div>
+  <div class="hud-tc">
+    <div class="wave"><span>OLEADA</span><b id="hudWave">1</b></div>
+    <div class="enemies" id="hudEnemies">Enemigos: 0</div>
+    <div class="lvl"><span>NIVEL</span><b id="hudLvl">1</b><div class="xp"><i id="barXp"></i></div></div>
+    <div class="bossbar" id="bossBar"><div class="bb-name" id="bossName">SOBERANO ECLIPSE</div><div class="bb-track"><i id="bossFill"></i></div></div>
+    <div class="evt" id="hudEvent"></div>
+    <div class="pws" id="pwRow"></div>
+  </div>
+  <div class="hud-tr">
+    <div class="score"><span>PUNTOS</span><b id="hudScore">0</b></div>
+    <div class="combo" id="hudCombo">x1.0</div>
+    <div class="ion"><span class="ion-ico"></span><b id="hudIon">0</b><small>IONITA</small></div>
+    <div class="hud-btns"><button id="btnAuto" class="chip pe" aria-label="Auto-disparo">AUTO</button><button id="btnMute" class="ibtn pe" aria-label="Silenciar"></button><button id="btnPause" class="ibtn pe" aria-label="Pausa"></button></div>
+  </div>
+  <div class="hud-bc">
+    <div class="mode"><span id="mRobot" class="on">ROBOT</span><span class="sep">⇄</span><span id="mVeh">VEHÍCULO</span></div>
+    <div class="cds"><div class="cd" id="cdDash"><i></i><b>DASH</b></div><div class="cd" id="cdTurbo"><i></i><b>TURBO</b></div><div class="cd" id="cdTrans"><i></i><b>TRANSFORMAR</b></div></div>
+    <div class="keys">ESPACIO transformar · SHIFT dash · CLIC disparar · E overdrive · Q refuerzo · F auto</div>
+  </div>
+  <div id="banner"><div class="b1" id="bn1"></div><div class="b2" id="bn2"></div><div class="b3" id="bn3"></div></div>
+  <div id="vignette"></div>
+  <div id="odGlow"></div>
+  <div id="popups"></div>
+  <div id="reticle"></div>
+  <div id="touch">
+    <div class="joy-hint"></div>
+    <div id="joy"><div id="joyKnob"></div></div>
+    <button class="tbtn" id="tAlly">ALIADO</button>
+    <button class="tbtn" id="tOD">OVER<br>DRIVE</button>
+    <button class="tbtn" id="tTrans">⇄</button>
+    <button class="tbtn" id="tDash">DASH</button>
+    <button class="tbtn" id="tFire">FUEGO</button>
+  </div>
+</section>
+
+<section id="pause" class="screen modal">
+  <div class="mbox pe">
+    <h3>PAUSA</h3>
+    <button class="btn primary" id="btnResume">Reanudar</button>
+    <button class="btn" id="btnRestart">Reiniciar partida</button>
+    <button class="btn" id="btnChange">Cambiar personaje</button>
+    <div class="row"><button class="btn small" id="btnSound">Sonido: sí</button><button class="btn small" id="btnQuality">Calidad: alta</button></div>
+    <button class="btn ghost" id="btnQuit">Salir al inicio</button>
+    <div class="help">PC: WASD o flechas mover · Ratón apuntar · Clic disparar (robot) o turbo (vehículo) · Espacio transformar · Shift dash (turbo en vehículo) · E o clic derecho Overdrive · Q refuerzo · F auto-disparo · M silenciar.<br>Móvil: joystick a la izquierda · Fuego, Dash, Transformar, Overdrive y Aliado a la derecha · el auto-disparo viene activado.<br>Subes de nivel juntando ionita. En vehículo, una torreta dispara sola.</div>
+  </div>
+</section>
+
+<section id="upgrade" class="screen modal">
+  <div class="upbox pe">
+    <h3 id="upTitle">ELIGE UNA MEJORA</h3>
+    <div class="up-cards" id="upCards"></div>
+  </div>
+</section>
+
+<section id="gameover" class="screen modal">
+  <div class="mbox pe">
+    <div class="go-kicker">INTEGRIDAD CRÍTICA</div>
+    <h3>FIN DE LA PARTIDA</h3>
+    <div class="go-stats"><div><span>PUNTOS</span><b id="goScore">0</b></div><div><span>OLEADA</span><b id="goWave">1</b></div><div><span>BAJAS</span><b id="goKills">0</b></div></div>
+    <div class="go-rec" id="goRec"></div>
+    <button class="btn primary" id="btnAgain">Volver a jugar</button>
+    <button class="btn" id="btnChange2">Cambiar personaje</button>
+  </div>
+</section>
+
+<!-- Three.js servido desde el propio repositorio: el juego funciona sin conexion -->
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

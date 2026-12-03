@@ -1,0 +1,30 @@
+/* =====================================================================
+   IRONSHIFT ARENA: LEGENDS — Ventanas modales: pausa, mejoras y fin de partida
+   src/styles/modals.css
+   ===================================================================== */
+
+.modal{background:rgba(4,6,10,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:6}
+.mbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,420px);padding:26px 26px 22px;background:var(--panel2);border:1px solid var(--line);clip-path:var(--cut);display:flex;flex-direction:column;gap:9px}
+.mbox h3{font-size:30px;letter-spacing:.16em;margin-bottom:8px}
+.mbox .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mbox .help{font-size:12px;line-height:1.6;color:var(--muted);margin-top:8px}
+.go-kicker{font-size:11px;letter-spacing:.34em;color:var(--danger)}
+.up-lv{color:var(--accent)}
+.go-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 6px}
+.go-stats div{background:rgba(255,255,255,.04);border:1px solid var(--line);padding:10px}
+.go-stats span{display:block;font-size:11px;letter-spacing:.22em;color:var(--muted)}
+.go-stats b{font-size:24px}
+.go-rec{font-size:13px;letter-spacing:.12em;color:var(--muted);margin-bottom:6px}
+.go-rec.new{color:var(--od);font-weight:700}
+#upgrade.modal{background:rgba(4,6,10,.4);backdrop-filter:none;-webkit-backdrop-filter:none}
+.upbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(96vw,980px);text-align:center}
+.upbox h3{font-size:clamp(22px,3.4vw,34px);letter-spacing:.14em;margin:6px 0 22px}
+.up-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ucard{cursor:pointer;text-align:left;padding:22px 20px 20px;background:var(--panel2);border:1px solid var(--line);clip-path:var(--cut);transition:transform .12s,border-color .12s,background .12s;min-height:190px;display:flex;flex-direction:column;gap:10px}
+.ucard:hover{transform:translateY(-4px);border-color:var(--accent);background:rgba(20,26,36,.96)}
+.ucard .u-ico{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line2);clip-path:var(--cut-s)}
+.ucard .u-ico svg{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ucard .u-tag{font-size:11px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase}
+.ucard .u-name{font-size:19px;font-weight:700;letter-spacing:.08em}
+.ucard .u-desc{font-size:13px;line-height:1.5;color:#c3cbd6}
+.ucard .u-key{margin-top:auto;font-size:11px;letter-spacing:.2em;color:var(--dim)}

@@ -1,0 +1,13 @@
+/* =====================================================================
+   IRONSHIFT ARENA: LEGENDS — Pantalla de carga
+   src/styles/loading.css
+   ===================================================================== */
+
+#loading{background:radial-gradient(ellipse at 50% 60%,#121a24 0%,#06080c 70%);z-index:20;pointer-events:auto}
+.ld{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(80vw,380px);text-align:center}
+.ld-logo{font-size:34px;font-weight:700;letter-spacing:.18em;margin-bottom:22px}
+.ld-logo span{color:var(--accent)}
+.ld-bar{height:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.ld-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+#ldText{margin-top:14px;font-size:12px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+#ldErr{margin-top:18px;font-size:14px;line-height:1.5;color:#ffb0b8;letter-spacing:.02em;text-transform:none;display:none}
